@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "tonyfettes/powermem"
 
 import {
@@ -9,50 +9,52 @@ import {
 // Values
 
 // Errors
+#derive(@debug.Debug)
 pub(all) suberror PowerMemError {
   HttpError(status_code~ : Int32, body~ : String)
   ApiError(String)
   ParseError(String)
   RequestError(String)
-} derive(@debug.Debug)
+}
 
 // Types and methods
+#derive(@debug.Debug)
 pub(all) struct AgentShareResult {
   shared_count : Int32
   source_agent_id : String
   target_agent_id : String
-} derive(@debug.Debug)
-pub impl ToJson for AgentShareResult
+}
 pub impl @json.FromJson for AgentShareResult
+pub impl @json.ToJson for AgentShareResult
 
 pub(all) struct BatchDeleteResult {
-  deleted : Json
-  failed : Json?
+  deleted : @json.Json
+  failed : @json.Json?
   total : Int32
   deleted_count : Int32
   failed_count : Int32
 }
-pub impl ToJson for BatchDeleteResult
 pub impl @json.FromJson for BatchDeleteResult
+pub impl @json.ToJson for BatchDeleteResult
 
 pub struct Client {
   base_url : String
   api_key : String?
 }
-pub async fn Client::batch_create_memories(Self, memories~ : Array[MemoryInput], user_id? : String, agent_id? : String, run_id? : String) -> Json raise PowerMemError
+pub async fn Client::batch_create_memories(Self, memories~ : Array[MemoryInput], user_id? : String, agent_id? : String, run_id? : String) -> @json.Json raise PowerMemError
 pub async fn Client::batch_delete_memories(Self, memory_ids? : Array[String], user_id? : String, agent_id? : String) -> BatchDeleteResult raise PowerMemError
-pub async fn Client::batch_update_memories(Self, updates~ : Array[MemoryUpdateInput]) -> Json raise PowerMemError
+pub async fn Client::batch_update_memories(Self, updates~ : Array[MemoryUpdateInput]) -> @json.Json raise PowerMemError
 pub async fn Client::create_agent_memory(Self, agent_id~ : String, content~ : String, user_id? : String, run_id? : String) -> MemoryData raise PowerMemError
-pub async fn Client::create_memory(Self, content~ : String, user_id? : String, agent_id? : String, run_id? : String, metadata? : Json, infer? : Bool) -> Array[MemoryData] raise PowerMemError
+pub async fn Client::create_memory(Self, content~ : String, user_id? : String, agent_id? : String, run_id? : String, metadata? : @json.Json, infer? : Bool) -> Array[MemoryData] raise PowerMemError
 pub async fn Client::delete_all_memories(Self, user_id? : String, agent_id? : String, run_id? : String) -> SystemDeleteResult raise PowerMemError
 pub async fn Client::delete_memory(Self, memory_id~ : String) -> DeletedMemory raise PowerMemError
 pub async fn Client::delete_user_memories(Self, user_id~ : String) -> UserMemoryDeleteResult raise PowerMemError
-pub async fn Client::delete_user_profile(Self, user_id~ : String) -> Json raise PowerMemError
+pub async fn Client::delete_user_profile(Self, user_id~ : String) -> @json.Json raise PowerMemError
 pub async fn Client::export_memories(Self, format? : String, limit? : Int32) -> String raise PowerMemError
-pub async fn Client::extract_user_profile(Self, user_id~ : String, messages~ : Array[Message], extraction_type? : String, language? : String, strict_mode? : Bool, role_filter? : String, custom_topics? : Array[String]) -> Json raise PowerMemError
+pub async fn Client::extract_user_profile(Self, user_id~ : String, messages~ : Array[Message], extraction_type? : String, language? : String, strict_mode? : Bool, role_filter? : String, custom_topics? : Array[String]) -> @json.Json raise PowerMemError
 pub async fn Client::get_memory(Self, memory_id~ : String) -> MemoryData raise PowerMemError
 pub async fn Client::get_memory_quality(Self) -> QualityMetrics raise PowerMemError
-pub async fn Client::get_memory_stats(Self, time_range? : String) -> Json raise PowerMemError
+pub async fn Client::get_memory_stats(Self, time_range? : String) -> @json.Json raise PowerMemError
 pub async fn Client::get_metrics(Self) -> String raise PowerMemError
 pub async fn Client::get_shared_memories(Self, agent_id~ : String, limit? : Int32, offset? : Int32) -> MemoryList raise PowerMemError
 pub async fn Client::get_user_memories(Self, user_id~ : String, limit? : Int32, offset? : Int32) -> MemoryList raise PowerMemError
@@ -61,26 +63,28 @@ pub async fn Client::health(Self) -> HealthStatus raise PowerMemError
 pub async fn Client::list_agent_memories(Self, agent_id~ : String, limit? : Int32, offset? : Int32) -> MemoryList raise PowerMemError
 pub async fn Client::list_memories(Self, limit? : Int32, offset? : Int32, sort_by? : String, user_id? : String, agent_id? : String, run_id? : String) -> MemoryList raise PowerMemError
 pub async fn Client::list_memory_users(Self) -> Array[String] raise PowerMemError
-pub async fn Client::list_user_profiles(Self, limit? : Int32, offset? : Int32, fuzzy_match? : String) -> Json raise PowerMemError
+pub async fn Client::list_user_profiles(Self, limit? : Int32, offset? : Int32, fuzzy_match? : String) -> @json.Json raise PowerMemError
 pub fn Client::new(base_url? : String, api_key? : String) -> Self
-pub async fn Client::search(Self, query~ : String, user_id? : String, agent_id? : String, run_id? : String, filters? : Json, limit? : Int32) -> SearchResponse raise PowerMemError
+pub async fn Client::search(Self, query~ : String, user_id? : String, agent_id? : String, run_id? : String, filters? : @json.Json, limit? : Int32) -> SearchResponse raise PowerMemError
 pub async fn Client::search_get(Self, query~ : String, user_id? : String, agent_id? : String, run_id? : String, limit? : Int32) -> SearchResponse raise PowerMemError
 pub async fn Client::share_agent_memories(Self, agent_id~ : String, target_agent_id~ : String, memory_ids~ : Array[String]) -> AgentShareResult raise PowerMemError
 pub async fn Client::system_status(Self) -> SystemStatus raise PowerMemError
-pub async fn Client::update_memory(Self, memory_id~ : String, content? : String, metadata? : Json) -> MemoryData raise PowerMemError
-pub async fn Client::update_user_memory(Self, user_id~ : String, memory_id~ : String, content? : String, metadata? : Json) -> MemoryData raise PowerMemError
+pub async fn Client::update_memory(Self, memory_id~ : String, content? : String, metadata? : @json.Json) -> MemoryData raise PowerMemError
+pub async fn Client::update_user_memory(Self, user_id~ : String, memory_id~ : String, content? : String, metadata? : @json.Json) -> MemoryData raise PowerMemError
 
+#derive(@debug.Debug)
 pub(all) struct DeletedMemory {
   memory_id : String
-} derive(@debug.Debug)
-pub impl ToJson for DeletedMemory
+}
 pub impl @json.FromJson for DeletedMemory
+pub impl @json.ToJson for DeletedMemory
 
+#derive(@debug.Debug)
 pub(all) struct HealthStatus {
   status : String
-} derive(@debug.Debug)
-pub impl ToJson for HealthStatus
+}
 pub impl @json.FromJson for HealthStatus
+pub impl @json.ToJson for HealthStatus
 
 pub(all) struct MemoryData {
   id : String
@@ -88,23 +92,23 @@ pub(all) struct MemoryData {
   user_id : String?
   agent_id : String?
   run_id : String?
-  metadata : Json?
+  metadata : @json.Json?
   created_at : String?
   updated_at : String?
 }
-pub impl ToJson for MemoryData
 pub impl @json.FromJson for MemoryData
+pub impl @json.ToJson for MemoryData
 
 pub(all) struct MemoryInput {
   content : String
   user_id : String?
   agent_id : String?
   run_id : String?
-  metadata : Json?
+  metadata : @json.Json?
   infer : Bool?
 }
-pub impl ToJson for MemoryInput
 pub impl @json.FromJson for MemoryInput
+pub impl @json.ToJson for MemoryInput
 
 pub(all) struct MemoryList {
   memories : Array[MemoryData]
@@ -112,64 +116,67 @@ pub(all) struct MemoryList {
   limit : Int32
   offset : Int32
 }
-pub impl ToJson for MemoryList
 pub impl @json.FromJson for MemoryList
+pub impl @json.ToJson for MemoryList
 
 pub(all) struct MemoryUpdateInput {
   memory_id : String
   content : String?
-  metadata : Json?
+  metadata : @json.Json?
 }
-pub impl ToJson for MemoryUpdateInput
 pub impl @json.FromJson for MemoryUpdateInput
+pub impl @json.ToJson for MemoryUpdateInput
 
+#derive(@debug.Debug)
 pub(all) struct Message {
   role : String
   content : String
-} derive(@debug.Debug)
-pub impl ToJson for Message
+}
 pub impl @json.FromJson for Message
+pub impl @json.ToJson for Message
 
 pub(all) struct QualityMetrics {
   total_memories : Int32
   low_quality_count : Int32
   low_quality_ratio : Double
-  quality_criteria : Json?
+  quality_criteria : @json.Json?
 }
-pub impl ToJson for QualityMetrics
 pub impl @json.FromJson for QualityMetrics
+pub impl @json.ToJson for QualityMetrics
 
 pub(all) struct SearchResponse {
   results : Array[SearchResult]
   total : Int32
   query : String
 }
-pub impl ToJson for SearchResponse
 pub impl @json.FromJson for SearchResponse
+pub impl @json.ToJson for SearchResponse
 
 pub(all) struct SearchResult {
   memory_id : String
   content : String
   score : Double?
-  metadata : Json?
+  metadata : @json.Json?
 }
-pub impl ToJson for SearchResult
 pub impl @json.FromJson for SearchResult
+pub impl @json.ToJson for SearchResult
 
+#derive(@debug.Debug)
 pub(all) struct SystemDeleteFilters {
   user_id : String?
   agent_id : String?
   run_id : String?
-} derive(@debug.Debug)
-pub impl ToJson for SystemDeleteFilters
+}
 pub impl @json.FromJson for SystemDeleteFilters
+pub impl @json.ToJson for SystemDeleteFilters
 
+#derive(@debug.Debug)
 pub(all) struct SystemDeleteResult {
   deleted : Bool
   filters : SystemDeleteFilters
-} derive(@debug.Debug)
-pub impl ToJson for SystemDeleteResult
+}
 pub impl @json.FromJson for SystemDeleteResult
+pub impl @json.ToJson for SystemDeleteResult
 
 pub(all) struct SystemStatus {
   version : String
@@ -177,29 +184,30 @@ pub(all) struct SystemStatus {
   storage_type : String?
   llm_provider : String?
   uptime_seconds : Double?
-  dependencies : Json?
+  dependencies : @json.Json?
   started_at : String?
 }
-pub impl ToJson for SystemStatus
 pub impl @json.FromJson for SystemStatus
+pub impl @json.ToJson for SystemStatus
 
+#derive(@debug.Debug)
 pub(all) struct UserMemoryDeleteResult {
   user_id : String
   deleted_count : Int32
   failed_count : Int32
   total : Int32
-} derive(@debug.Debug)
-pub impl ToJson for UserMemoryDeleteResult
+}
 pub impl @json.FromJson for UserMemoryDeleteResult
+pub impl @json.ToJson for UserMemoryDeleteResult
 
 pub(all) struct UserProfile {
   user_id : String
   profile_content : String?
-  topics : Json?
+  topics : @json.Json?
   updated_at : String?
 }
-pub impl ToJson for UserProfile
 pub impl @json.FromJson for UserProfile
+pub impl @json.ToJson for UserProfile
 
 // Type aliases
 

@@ -13,8 +13,8 @@ pub(all) struct MemoryData {
 ///|
 pub impl ToJson for MemoryData with fn to_json(self) {
   let m : Map[String, Json] = {}
-  m["id"] = self.id.to_json()
-  m["content"] = self.content.to_json()
+  m["id"] = @json.to_json(self.id)
+  m["content"] = @json.to_json(self.content)
   json_set_opt(m, "user_id", self.user_id)
   json_set_opt(m, "agent_id", self.agent_id)
   json_set_opt(m, "run_id", self.run_id)
@@ -50,10 +50,10 @@ pub(all) struct MemoryList {
 ///|
 pub impl ToJson for MemoryList with fn to_json(self) {
   let m : Map[String, Json] = {}
-  m["memories"] = self.memories.to_json()
-  m["total"] = self.total.to_json()
-  m["limit"] = self.limit.to_json()
-  m["offset"] = self.offset.to_json()
+  m["memories"] = @json.to_json(self.memories)
+  m["total"] = @json.to_json(self.total)
+  m["limit"] = @json.to_json(self.limit)
+  m["offset"] = @json.to_json(self.offset)
   Json::object(m)
 }
 
@@ -79,8 +79,8 @@ pub(all) struct SearchResult {
 ///|
 pub impl ToJson for SearchResult with fn to_json(self) {
   let m : Map[String, Json] = {}
-  m["memory_id"] = self.memory_id.to_json()
-  m["content"] = self.content.to_json()
+  m["memory_id"] = @json.to_json(self.memory_id)
+  m["content"] = @json.to_json(self.content)
   json_set_opt(m, "score", self.score)
   json_set_opt(m, "metadata", self.metadata)
   Json::object(m)
@@ -107,9 +107,9 @@ pub(all) struct SearchResponse {
 ///|
 pub impl ToJson for SearchResponse with fn to_json(self) {
   let m : Map[String, Json] = {}
-  m["results"] = self.results.to_json()
-  m["total"] = self.total.to_json()
-  m["query"] = self.query.to_json()
+  m["results"] = @json.to_json(self.results)
+  m["total"] = @json.to_json(self.total)
+  m["query"] = @json.to_json(self.query)
   Json::object(m)
 }
 
@@ -134,7 +134,7 @@ pub(all) struct UserProfile {
 ///|
 pub impl ToJson for UserProfile with fn to_json(self) {
   let m : Map[String, Json] = {}
-  m["user_id"] = self.user_id.to_json()
+  m["user_id"] = @json.to_json(self.user_id)
   json_set_opt(m, "profile_content", self.profile_content)
   json_set_opt(m, "topics", self.topics)
   json_set_opt(m, "updated_at", self.updated_at)
@@ -154,18 +154,19 @@ pub impl @json.FromJson for UserProfile with fn from_json(json, path) {
 
 ///|
 /// Result of `share_agent_memories`.
+#derive(Debug)
 pub(all) struct AgentShareResult {
   shared_count : Int32
   source_agent_id : String
   target_agent_id : String
-} derive(Debug)
+}
 
 ///|
 pub impl ToJson for AgentShareResult with fn to_json(self) {
   Json::object({
-    "shared_count": self.shared_count.to_json(),
-    "source_agent_id": self.source_agent_id.to_json(),
-    "target_agent_id": self.target_agent_id.to_json(),
+    "shared_count": @json.to_json(self.shared_count),
+    "source_agent_id": @json.to_json(self.source_agent_id),
+    "target_agent_id": @json.to_json(self.target_agent_id),
   })
 }
 
@@ -180,13 +181,14 @@ pub impl @json.FromJson for AgentShareResult with fn from_json(json, path) {
 }
 
 ///|
+#derive(Debug)
 pub(all) struct HealthStatus {
   status : String
-} derive(Debug)
+}
 
 ///|
 pub impl ToJson for HealthStatus with fn to_json(self) {
-  Json::object({ "status": self.status.to_json() })
+  Json::object({ "status": @json.to_json(self.status) })
 }
 
 ///|
@@ -209,8 +211,8 @@ pub(all) struct SystemStatus {
 ///|
 pub impl ToJson for SystemStatus with fn to_json(self) {
   let m : Map[String, Json] = {}
-  m["version"] = self.version.to_json()
-  m["status"] = self.status.to_json()
+  m["version"] = @json.to_json(self.version)
+  m["status"] = @json.to_json(self.status)
   json_set_opt(m, "storage_type", self.storage_type)
   json_set_opt(m, "llm_provider", self.llm_provider)
   json_set_opt(m, "uptime_seconds", self.uptime_seconds)
@@ -244,9 +246,9 @@ pub(all) struct QualityMetrics {
 ///|
 pub impl ToJson for QualityMetrics with fn to_json(self) {
   let m : Map[String, Json] = {}
-  m["total_memories"] = self.total_memories.to_json()
-  m["low_quality_count"] = self.low_quality_count.to_json()
-  m["low_quality_ratio"] = self.low_quality_ratio.to_json()
+  m["total_memories"] = @json.to_json(self.total_memories)
+  m["low_quality_count"] = @json.to_json(self.low_quality_count)
+  m["low_quality_ratio"] = @json.to_json(self.low_quality_ratio)
   json_set_opt(m, "quality_criteria", self.quality_criteria)
   Json::object(m)
 }
@@ -263,13 +265,14 @@ pub impl @json.FromJson for QualityMetrics with fn from_json(json, path) {
 }
 
 ///|
+#derive(Debug)
 pub(all) struct DeletedMemory {
   memory_id : String
-} derive(Debug)
+}
 
 ///|
 pub impl ToJson for DeletedMemory with fn to_json(self) {
-  Json::object({ "memory_id": self.memory_id.to_json() })
+  Json::object({ "memory_id": @json.to_json(self.memory_id) })
 }
 
 ///|
@@ -281,20 +284,21 @@ pub impl @json.FromJson for DeletedMemory with fn from_json(json, path) {
 ///|
 /// Result of `delete_user_memories`. The server returns a count of what was
 /// deleted along with the user_id for traceability.
+#derive(Debug)
 pub(all) struct UserMemoryDeleteResult {
   user_id : String
   deleted_count : Int32
   failed_count : Int32
   total : Int32
-} derive(Debug)
+}
 
 ///|
 pub impl ToJson for UserMemoryDeleteResult with fn to_json(self) {
   Json::object({
-    "user_id": self.user_id.to_json(),
-    "deleted_count": self.deleted_count.to_json(),
-    "failed_count": self.failed_count.to_json(),
-    "total": self.total.to_json(),
+    "user_id": @json.to_json(self.user_id),
+    "deleted_count": @json.to_json(self.deleted_count),
+    "failed_count": @json.to_json(self.failed_count),
+    "total": @json.to_json(self.total),
   })
 }
 
@@ -312,16 +316,17 @@ pub impl @json.FromJson for UserMemoryDeleteResult with fn from_json(json, path)
 ///|
 /// Result of `delete_all_memories`. `filters` echoes the subset of
 /// `user_id` / `agent_id` / `run_id` that was passed.
+#derive(Debug)
 pub(all) struct SystemDeleteResult {
   deleted : Bool
   filters : SystemDeleteFilters
-} derive(Debug)
+}
 
 ///|
 pub impl ToJson for SystemDeleteResult with fn to_json(self) {
   Json::object({
-    "deleted": self.deleted.to_json(),
-    "filters": self.filters.to_json(),
+    "deleted": @json.to_json(self.deleted),
+    "filters": @json.to_json(self.filters),
   })
 }
 
@@ -344,11 +349,12 @@ pub impl @json.FromJson for SystemDeleteResult with fn from_json(json, path) {
 }
 
 ///|
+#derive(Debug)
 pub(all) struct SystemDeleteFilters {
   user_id : String?
   agent_id : String?
   run_id : String?
-} derive(Debug)
+}
 
 ///|
 pub impl ToJson for SystemDeleteFilters with fn to_json(self) {
@@ -386,9 +392,9 @@ pub impl ToJson for BatchDeleteResult with fn to_json(self) {
   let m : Map[String, Json] = {}
   m["deleted"] = self.deleted
   json_set_opt(m, "failed", self.failed)
-  m["total"] = self.total.to_json()
-  m["deleted_count"] = self.deleted_count.to_json()
-  m["failed_count"] = self.failed_count.to_json()
+  m["total"] = @json.to_json(self.total)
+  m["deleted_count"] = @json.to_json(self.deleted_count)
+  m["failed_count"] = @json.to_json(self.failed_count)
   Json::object(m)
 }
 

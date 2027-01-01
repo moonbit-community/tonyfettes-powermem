@@ -114,8 +114,8 @@ async fn example_create(
 ) -> Array[Memory]? {
   section("3. Create Memory")
   let metadata = Json::object({
-    "source": "moonbit-client-example".to_json(),
-    "importance": "high".to_json(),
+    "source": @json.to_json("moonbit-client-example"),
+    "importance": @json.to_json("high"),
   })
   try
     client.create_memory(

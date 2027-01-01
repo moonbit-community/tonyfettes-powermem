@@ -10,12 +10,12 @@ pub async fn Client::search(
   limit? : Int32,
 ) -> SearchResponse raise PowerMemError {
   let body = json_obj([
-    ("query", Some(query.to_json())),
-    ("user_id", user_id.map(fn(s) { s.to_json() })),
-    ("agent_id", agent_id.map(fn(s) { s.to_json() })),
-    ("run_id", run_id.map(fn(s) { s.to_json() })),
+    ("query", Some(@json.to_json(query))),
+    ("user_id", user_id.map(fn(s) { @json.to_json(s) })),
+    ("agent_id", agent_id.map(fn(s) { @json.to_json(s) })),
+    ("run_id", run_id.map(fn(s) { @json.to_json(s) })),
     ("filters", filters),
-    ("limit", limit.map(fn(n) { n.to_json() })),
+    ("limit", limit.map(fn(n) { @json.to_json(n) })),
   ])
   let json = self.do_json_request(Post, "/memories/search", [], Some(body))
   parse_response(json)

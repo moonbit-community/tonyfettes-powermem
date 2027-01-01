@@ -28,9 +28,9 @@ pub async fn Client::create_agent_memory(
   run_id? : String,
 ) -> MemoryData raise PowerMemError {
   let body = json_obj([
-    ("content", Some(content.to_json())),
-    ("user_id", user_id.map(fn(s) { s.to_json() })),
-    ("run_id", run_id.map(fn(s) { s.to_json() })),
+    ("content", Some(@json.to_json(content))),
+    ("user_id", user_id.map(fn(s) { @json.to_json(s) })),
+    ("run_id", run_id.map(fn(s) { @json.to_json(s) })),
   ])
   let json = self.do_json_request(
     Post,
@@ -50,8 +50,8 @@ pub async fn Client::share_agent_memories(
   memory_ids~ : Array[String],
 ) -> AgentShareResult raise PowerMemError {
   let body = json_obj([
-    ("target_agent_id", Some(target_agent_id.to_json())),
-    ("memory_ids", Some(memory_ids.to_json())),
+    ("target_agent_id", Some(@json.to_json(target_agent_id))),
+    ("memory_ids", Some(@json.to_json(memory_ids))),
   ])
   let json = self.do_json_request(
     Post,

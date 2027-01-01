@@ -12,7 +12,7 @@ pub(all) struct MemoryInput {
 ///|
 pub impl ToJson for MemoryInput with fn to_json(self) {
   let m : Map[String, Json] = {}
-  m["content"] = self.content.to_json()
+  m["content"] = @json.to_json(self.content)
   json_set_opt(m, "user_id", self.user_id)
   json_set_opt(m, "agent_id", self.agent_id)
   json_set_opt(m, "run_id", self.run_id)
@@ -45,7 +45,7 @@ pub(all) struct MemoryUpdateInput {
 ///|
 pub impl ToJson for MemoryUpdateInput with fn to_json(self) {
   let m : Map[String, Json] = {}
-  m["memory_id"] = self.memory_id.to_json()
+  m["memory_id"] = @json.to_json(self.memory_id)
   json_set_opt(m, "content", self.content)
   json_set_opt(m, "metadata", self.metadata)
   Json::object(m)
@@ -63,16 +63,17 @@ pub impl @json.FromJson for MemoryUpdateInput with fn from_json(json, path) {
 
 ///|
 /// A chat message for user profile extraction.
+#derive(Debug)
 pub(all) struct Message {
   role : String
   content : String
-} derive(Debug)
+}
 
 ///|
 pub impl ToJson for Message with fn to_json(self) {
   Json::object({
-    "role": self.role.to_json(),
-    "content": self.content.to_json(),
+    "role": @json.to_json(self.role),
+    "content": @json.to_json(self.content),
   })
 }
 

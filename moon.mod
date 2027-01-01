@@ -3,7 +3,6 @@ name = "tonyfettes/powermem"
 version = "0.1.0"
 
 import {
-  "moonbitlang/async@0.22.5",
   "tonyfettes/url@0.3.5",
 }
 

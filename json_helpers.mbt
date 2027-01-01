@@ -115,7 +115,7 @@ fn[T : ToJson] json_set_opt(
   value : T?,
 ) -> Unit {
   match value {
-    Some(v) => m[key] = v.to_json()
+    Some(v) => m[key] = @json.to_json(v)
     None => ()
   }
 }
