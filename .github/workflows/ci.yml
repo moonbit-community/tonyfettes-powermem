@@ -17,6 +17,7 @@ jobs:
       - uses: hustcer/setup-moonbit@develop
         with:
           version: nightly
+          core-version: nightly
       - run: moon update
       - run: moon check --target native
       # Integration tests require a separate PowerMem server and LLM service.
