@@ -40,9 +40,9 @@ test "build_request_target rejects invalid base_url" {
 ///|
 test "json_obj skips None entries" {
   let obj = json_obj([
-    ("content", Some("hello".to_json())),
+    ("content", Some(@json.to_json("hello"))),
     ("user_id", None),
-    ("count", Some((42).to_json())),
+    ("count", Some(@json.to_json(42))),
   ])
   inspect(obj.stringify(), content="{\"content\":\"hello\",\"count\":42}")
 }

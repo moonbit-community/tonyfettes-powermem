@@ -11,12 +11,12 @@ pub async fn Client::create_memory(
   infer? : Bool,
 ) -> Array[MemoryData] raise PowerMemError {
   let body = json_obj([
-    ("content", Some(content.to_json())),
-    ("user_id", user_id.map(fn(s) { s.to_json() })),
-    ("agent_id", agent_id.map(fn(s) { s.to_json() })),
-    ("run_id", run_id.map(fn(s) { s.to_json() })),
+    ("content", Some(@json.to_json(content))),
+    ("user_id", user_id.map(fn(s) { @json.to_json(s) })),
+    ("agent_id", agent_id.map(fn(s) { @json.to_json(s) })),
+    ("run_id", run_id.map(fn(s) { @json.to_json(s) })),
     ("metadata", metadata),
-    ("infer", infer.map(fn(b) { b.to_json() })),
+    ("infer", infer.map(fn(b) { @json.to_json(b) })),
   ])
   let json = self.do_json_request(Post, "/memories", [], Some(body))
   parse_response(json)
@@ -32,10 +32,10 @@ pub async fn Client::batch_create_memories(
   run_id? : String,
 ) -> Json raise PowerMemError {
   let body = json_obj([
-    ("memories", Some(memories.to_json())),
-    ("user_id", user_id.map(fn(s) { s.to_json() })),
-    ("agent_id", agent_id.map(fn(s) { s.to_json() })),
-    ("run_id", run_id.map(fn(s) { s.to_json() })),
+    ("memories", Some(@json.to_json(memories))),
+    ("user_id", user_id.map(fn(s) { @json.to_json(s) })),
+    ("agent_id", agent_id.map(fn(s) { @json.to_json(s) })),
+    ("run_id", run_id.map(fn(s) { @json.to_json(s) })),
   ])
   self.do_json_request(Post, "/memories/batch", [], Some(body))
 }
@@ -81,7 +81,7 @@ pub async fn Client::update_memory(
   metadata? : Json,
 ) -> MemoryData raise PowerMemError {
   let body = json_obj([
-    ("content", content.map(fn(s) { s.to_json() })),
+    ("content", content.map(fn(s) { @json.to_json(s) })),
     ("metadata", metadata),
   ])
   let json = self.do_json_request(Put, "/memories/\{memory_id}", [], Some(body))
@@ -94,7 +94,7 @@ pub async fn Client::batch_update_memories(
   self : Client,
   updates~ : Array[MemoryUpdateInput],
 ) -> Json raise PowerMemError {
-  let body = json_obj([("updates", Some(updates.to_json()))])
+  let body = json_obj([("updates", Some(@json.to_json(updates)))])
   self.do_json_request(Put, "/memories/batch", [], Some(body))
 }
 
@@ -117,9 +117,9 @@ pub async fn Client::batch_delete_memories(
   agent_id? : String,
 ) -> BatchDeleteResult raise PowerMemError {
   let body = json_obj([
-    ("memory_ids", memory_ids.map(fn(ids) { ids.to_json() })),
-    ("user_id", user_id.map(fn(s) { s.to_json() })),
-    ("agent_id", agent_id.map(fn(s) { s.to_json() })),
+    ("memory_ids", memory_ids.map(fn(ids) { @json.to_json(ids) })),
+    ("user_id", user_id.map(fn(s) { @json.to_json(s) })),
+    ("agent_id", agent_id.map(fn(s) { @json.to_json(s) })),
   ])
   let json = self.do_json_request(Delete, "/memories/batch", [], Some(body))
   parse_response(json)

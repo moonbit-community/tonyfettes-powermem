@@ -1,15 +1,15 @@
 ///|
 /// Minimal PowerMem HTTP client. Mirrors examples/go/client.go in shape —
-/// inline, self-contained, no dependencies outside moonbitlang/core and
-/// moonbitlang/async.
+/// inline, self-contained, no dependencies outside moonbitlang/core.
 
 ///|
+#derive(Debug)
 priv suberror ApiError {
   Http(status_code~ : Int32, body~ : String)
   Server(String)
   Parse(String)
   Request(String)
-} derive(Debug)
+}
 
 ///|
 priv struct Client {
@@ -49,32 +49,23 @@ async fn Client::do_request(
   body : Json?,
 ) -> Json raise ApiError {
   let full_path = "/api/v1" + path + encode_query(query)
-  let http = @http.Client::new(self.base_url, headers=self.headers()) catch {
+  let http = @http.ClientConnection(self.base_url, headers=self.headers()) catch {
     e => raise Request("\{e}")
   }
+  defer http.close()
   let resp = try {
-    match (meth, body) {
-      (Get, _) => http.get(full_path)
-      (Post, Some(b)) => http.post(full_path, b.stringify())
-      (Post, None) => http.post(full_path, "")
-      (Put, Some(b)) => http.put(full_path, b.stringify())
-      (Put, None) => http.put(full_path, "")
-      (_, Some(b)) => {
-        http.request(meth, full_path)
-        http.write(b.stringify())
-        http.end_request()
-      }
-      (_, None) => {
-        http.request(meth, full_path)
-        http.end_request()
-      }
+    http.request(meth, full_path)
+    match body {
+      Some(b) => http.text.write_json(b)
+      None => ()
     }
+    http.end_request()
   } catch {
     e => raise Request("\{e}")
   }
-  let data = http.read_all() catch { e => raise Parse("\{e}") }
-  http.close()
-  let body_text = data.text() catch { e => raise Parse("\{e}") }
+  let body_text = http.text.read_all() catch {
+    e => raise Parse(@debug.to_string(e))
+  }
   if resp.code >= 400 {
     raise Http(status_code=resp.code, body=body_text)
   }
@@ -196,11 +187,11 @@ async fn Client::create_memory(
   infer? : Bool,
 ) -> Array[Memory] raise ApiError {
   let body = json_object([
-    ("content", Some(content.to_json())),
-    ("user_id", user_id.map(fn(s) { s.to_json() })),
-    ("agent_id", agent_id.map(fn(s) { s.to_json() })),
+    ("content", Some(@json.to_json(content))),
+    ("user_id", user_id.map(fn(s) { @json.to_json(s) })),
+    ("agent_id", agent_id.map(fn(s) { @json.to_json(s) })),
     ("metadata", metadata),
-    ("infer", infer.map(fn(b) { b.to_json() })),
+    ("infer", infer.map(fn(b) { @json.to_json(b) })),
   ])
   parse_as(self.do_request(Post, "/memories", [], Some(body)))
 }
@@ -238,10 +229,10 @@ async fn Client::search_memories(
   limit? : Int32,
 ) -> SearchResponse raise ApiError {
   let body = json_object([
-    ("query", Some(query.to_json())),
-    ("user_id", user_id.map(fn(s) { s.to_json() })),
-    ("agent_id", agent_id.map(fn(s) { s.to_json() })),
-    ("limit", limit.map(fn(n) { n.to_json() })),
+    ("query", Some(@json.to_json(query))),
+    ("user_id", user_id.map(fn(s) { @json.to_json(s) })),
+    ("agent_id", agent_id.map(fn(s) { @json.to_json(s) })),
+    ("limit", limit.map(fn(n) { @json.to_json(n) })),
   ])
   parse_as(self.do_request(Post, "/memories/search", [], Some(body)))
 }
@@ -254,7 +245,7 @@ async fn Client::update_memory(
   metadata? : Json,
 ) -> Memory raise ApiError {
   let body = json_object([
-    ("content", content.map(fn(s) { s.to_json() })),
+    ("content", content.map(fn(s) { @json.to_json(s) })),
     ("metadata", metadata),
   ])
   parse_as(self.do_request(Put, "/memories/\{memory_id}", [], Some(body)))

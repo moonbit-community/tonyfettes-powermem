@@ -109,32 +109,23 @@ async fn Client::do_json_request(
 ) -> Json raise PowerMemError {
   let (origin, req_path) = build_request_target(self.base_url, path, query)
   let headers = build_default_headers(self.api_key)
-  let http = @http.Client::new(origin, headers~) catch {
+  let http = @http.ClientConnection(origin, headers~) catch {
     e => raise RequestError("\{e}")
   }
+  defer http.close()
   let resp = try {
-    match (meth, body) {
-      (Get, _) => http.get(req_path)
-      (Post, Some(b)) => http.post(req_path, b.stringify())
-      (Post, None) => http.post(req_path, "")
-      (Put, Some(b)) => http.put(req_path, b.stringify())
-      (Put, None) => http.put(req_path, "")
-      (_, Some(b)) => {
-        http.request(meth, req_path)
-        http.write(b.stringify())
-        http.end_request()
-      }
-      (_, None) => {
-        http.request(meth, req_path)
-        http.end_request()
-      }
+    http.request(meth, req_path)
+    match body {
+      Some(b) => http.text.write_json(b)
+      None => ()
     }
+    http.end_request()
   } catch {
     e => raise RequestError("\{e}")
   }
-  let data = http.read_all() catch { e => raise ParseError("\{e}") }
-  http.close()
-  let body_text = data.text() catch { e => raise ParseError("\{e}") }
+  let body_text = http.text.read_all() catch {
+    e => raise ParseError(@debug.to_string(e))
+  }
   if resp.code >= 400 {
     raise HttpError(status_code=resp.code, body=body_text)
   }
@@ -156,23 +147,19 @@ async fn Client::do_text_request(
 ) -> String raise PowerMemError {
   let (origin, req_path) = build_request_target(self.base_url, path, query)
   let headers = build_default_headers(self.api_key)
-  let http = @http.Client::new(origin, headers~) catch {
+  let http = @http.ClientConnection(origin, headers~) catch {
     e => raise RequestError("\{e}")
   }
+  defer http.close()
   let resp = try {
-    match meth {
-      Get => http.get(req_path)
-      _ => {
-        http.request(meth, req_path)
-        http.end_request()
-      }
-    }
+    http.request(meth, req_path)
+    http.end_request()
   } catch {
     e => raise RequestError("\{e}")
   }
-  let data = http.read_all() catch { e => raise ParseError("\{e}") }
-  http.close()
-  let body_text = data.text() catch { e => raise ParseError("\{e}") }
+  let body_text = http.text.read_all() catch {
+    e => raise ParseError(@debug.to_string(e))
+  }
   if resp.code >= 400 {
     raise HttpError(status_code=resp.code, body=body_text)
   }

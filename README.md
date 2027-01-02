@@ -14,7 +14,7 @@ Add to your `moon.pkg.json` imports:
 {
   "import": [
     "tonyfettes/powermem",
-    "moonbitlang/async"
+    "moonbitlang/core/async"
   ]
 }
 ```

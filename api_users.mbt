@@ -14,12 +14,12 @@ pub async fn Client::extract_user_profile(
   custom_topics? : Array[String],
 ) -> Json raise PowerMemError {
   let body = json_obj([
-    ("messages", Some(messages.to_json())),
-    ("extraction_type", extraction_type.map(fn(s) { s.to_json() })),
-    ("language", language.map(fn(s) { s.to_json() })),
-    ("strict_mode", strict_mode.map(fn(b) { b.to_json() })),
-    ("role_filter", role_filter.map(fn(s) { s.to_json() })),
-    ("custom_topics", custom_topics.map(fn(arr) { arr.to_json() })),
+    ("messages", Some(@json.to_json(messages))),
+    ("extraction_type", extraction_type.map(fn(s) { @json.to_json(s) })),
+    ("language", language.map(fn(s) { @json.to_json(s) })),
+    ("strict_mode", strict_mode.map(fn(b) { @json.to_json(b) })),
+    ("role_filter", role_filter.map(fn(s) { @json.to_json(s) })),
+    ("custom_topics", custom_topics.map(fn(arr) { @json.to_json(arr) })),
   ])
   self.do_json_request(Post, "/users/\{user_id}/profile", [], Some(body))
 }
@@ -73,7 +73,7 @@ pub async fn Client::update_user_memory(
   metadata? : Json,
 ) -> MemoryData raise PowerMemError {
   let body = json_obj([
-    ("content", content.map(fn(s) { s.to_json() })),
+    ("content", content.map(fn(s) { @json.to_json(s) })),
     ("metadata", metadata),
   ])
   let json = self.do_json_request(
